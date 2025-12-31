@@ -4,6 +4,14 @@ A kid-friendly word-to-emoji matching game with 7 themed levels and progressive 
 
 ---
 
+## Gameplay Demo
+
+<video src="./gameplay_video.mp4" controls width="100%"></video>
+
+[Watch Gameplay Video](./gameplay_video.mp4)
+
+---
+
 ## Submission Contents
 
 ```
@@ -23,25 +31,22 @@ public/images/                         ← Background images
 
 ## Quick Setup
 
-### 1. Copy these folders into your scaffold:
+### 1. Copy these files/folders into your scaffold:
 ```
-public/icons/         → your-project/public/icons/
-public/images/        → your-project/public/images/
-src/components/game/  → your-project/src/components/game/
+public/icons/             → your-project/public/icons/
+public/images/            → your-project/public/images/
+src/components/game/      → your-project/src/components/game/
+src/views/home/index.tsx  → your-project/src/views/home/index.tsx
 ```
 
-### 2. Update your `src/views/home/index.tsx`:
-```tsx
-import { EmojiMatch } from 'components/game/EmojiMatch';
-
-const GameSandbox: FC = () => {
-    return <EmojiMatch />;
-};
+### 2. Install required dependencies:
+```bash
+pnpm install
+pnpm i @radix-ui/react-slot clsx class-variance-authority tailwind-merge motion
 ```
 
 ### 3. Run:
 ```bash
-pnpm install
 pnpm dev
 ```
 
