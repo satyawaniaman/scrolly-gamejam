@@ -7,7 +7,7 @@ import { EmojiMatch } from 'components/game/EmojiMatch';
 
 export const HomeView: FC = () => {
   return (
-    <div className="flex min-h-screen flex-col bg-black text-white">
+    <div className="flex min-h-screen flex-col bg-black text-white ">
       {/* HEADER – fake Scrolly feed tabs */}
       <header className="flex items-center justify-center border-b border-white/10 py-3">
         <div className="flex items-center gap-2 rounded-full bg-white/5 px-2 py-1 text-[11px]">
@@ -35,7 +35,7 @@ export const HomeView: FC = () => {
           </div>
 
           {/* The game lives INSIDE this phone frame */}
-          <div className="flex h-[calc(100%-26px)] flex-col items-center justify-start px-3 pb-3 pt-1">
+          <div className="flex h-[calc(100%-26px)] w-full flex-col items-center justify-start overflow-hidden px-3 pb-3 pt-1">
             <EmojiMatch />
           </div>
         </div>

@@ -514,7 +514,7 @@ export const EmojiMatch: FC = () => {
 
         return (
             <div
-                className="flex h-full w-full flex-col relative transition-all duration-500"
+                className="flex h-full w-full flex-col items-center py-4 px-4 relative overflow-hidden transition-colors duration-500"
                 style={{
                     backgroundImage: `url(${currentTheme.bg})`,
                     backgroundSize: 'cover',
@@ -546,7 +546,7 @@ export const EmojiMatch: FC = () => {
                 )}
 
                 {/* Header */}
-                <div className="relative z-10 flex items-center justify-center p-4 pt-12">
+                <div className="relative z-10 flex items-center justify-center p-4 pt-4">
                     <div className={`flex items-center gap-2 rounded-full px-3 py-1.5 backdrop-blur-md ${getLevelColor()}`}>
                         <span>Level {currentLevel}</span>
                         <div className="h-1 w-1 rounded-full bg-current opacity-50" />
@@ -555,7 +555,7 @@ export const EmojiMatch: FC = () => {
                 </div>
 
                 {/* Progress Bar */}
-                <div className="relative z-10 px-4">
+                <div className="relative z-10 px-4 w-full">
                     <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
                         <div
                             className="h-full bg-white transition-all duration-300 ease-out"
@@ -565,7 +565,7 @@ export const EmojiMatch: FC = () => {
                 </div>
 
                 {/* Timer */}
-                <div className="relative z-10 flex justify-center py-6">
+                <div className="relative z-10 flex justify-center py-4">
                     <div className={`relative flex h-16 w-16 items-center justify-center rounded-full border-4 backdrop-blur-md transition-colors duration-300
                         ${timeLeft <= 2 ? 'border-red-500 bg-red-500/20' : 'border-white bg-white/10'}`}>
                         <span className={`text-2xl font-black ${timeLeft <= 2 ? 'text-red-400 animate-pulse' : 'text-white'}`}>
@@ -576,7 +576,7 @@ export const EmojiMatch: FC = () => {
                 </div>
 
                 {/* Question */}
-                <div className="relative z-10 flex flex-1 flex-col items-center justify-start gap-8 px-4 pb-8">
+                <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-4 px-4 pb-4">
                     <div className="text-center animate-in fade-in slide-in-from-bottom-4 duration-500">
                         <h2 className="text-sm font-medium text-slate-300 uppercase tracking-widest mb-2">Find The</h2>
                         <div className="text-4xl font-black text-white drop-shadow-lg scale-110">
@@ -584,8 +584,8 @@ export const EmojiMatch: FC = () => {
                         </div>
                     </div>
 
-                    {/* Grid Options */}
-                    <div className={`grid w-full max-w-sm gap-3 ${currentSettings.optionsCount > 3 ? 'grid-cols-2' : 'grid-cols-2 lg:grid-cols-3'}`}>
+                    {/* Options - Centered Flex Layout */}
+                    <div className="flex flex-wrap items-center justify-center gap-4 w-full max-w-sm">
                         {currentOptions.map((iconName, idx) => {
                             const isSelected = selectedIcon === iconName;
                             const isCorrect = iconName === currentQ?.correct;
