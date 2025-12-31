@@ -1,106 +1,92 @@
-# 🎯 Emoji Match - Scrolly No-Code Game Jam
+# Emoji Match – Scrolly Game Jam
 
-A fun word-to-emoji matching game with 5 themed levels and progressive difficulty!
+A kid-friendly word-to-emoji matching game with 7 themed levels and progressive difficulty.
 
-## 🎮 Game Features
+---
 
-- **5 Unique Themes**: Nature, Food, Space, Tech, Sports
-- **Progressive Difficulty**: Timer decreases from 5s → 2s across rounds
-- **Theme Selection**: Choose your preferred theme before playing
-- **Sound Effects**: Audio feedback using Web Audio API (with mute toggle)
-- **Confetti Animation**: Visual celebrations for correct answers
-- **Golden Gate Transition**: Dramatic door animation between screens
-
-## 📁 Project Structure
+## Submission Contents
 
 ```
-ENTRY FILE:
-src/views/home/index.tsx
-
-MAIN GAME COMPONENT:
-src/components/game/EmojiMatch.tsx
-
-SUPPORTING COMPONENTS:
-src/components/game/GameIcon.tsx        ← Icon renderer
-src/components/game/VictoryBanner.tsx   ← End screen banner
-src/components/game/GoldenGate.tsx      ← Transition animation
-
-ASSETS:
-public/icons/                           ← SVG icons organized by theme
-├── nature/                             (dog, horse, owl, parrot, tree, flower, leaf)
-├── food/                               (burger, pizza, sushi, noodles, muffin, etc.)
-├── space/                              (rocket, earth, mars, jupiter, saturn, moon, sun, etc.)
-├── tech/                               (laptop, mobile, keyboard, mouse, desktop, headphone)
-├── sports/                             (basketball, football, swimming, running, workout, medal, trophy)
-└── ui/                                 (sound-on, sound-off, settings, coin, alarm-clock)
-
-public/images/                          ← Background images
-├── start_bg.png                        (Start screen background)
-├── end_bg.png                          (End screen background)
-├── level1_nature_bg.png - level5_sports_bg.png
-```
-
-## 🚀 Getting Started
-
-```bash
-# 1. Install dependencies
-pnpm install
-
-# 2. Run development server
-pnpm dev
-
-# 3. Open http://localhost:3000
-```
-
-## 📦 Submission Files
-
-To set up from the submission folder:
-
-1. Clone/download the scaffold repository
-2. Copy the following folders/files from the submission:
-   - `public/icons/` → Contains all SVG icons organized by theme
-   - `public/images/` → Contains background images
-   - `src/components/game/` → Contains game components
-   - `src/views/home/index.tsx` → Entry point
-
-3. Run `pnpm install` and `pnpm dev`
-
-## 🎯 How to Play
-
-1. **Start Screen**: Choose a theme using left/right arrows
-2. Click **PLAY** to begin the gate transition
-3. Match the word to the correct emoji icon
-4. Timer decreases each round (5→5→4→3→2 seconds)
-5. Get 3+ correct to see "GREAT JOB!" celebration
-6. Choose next theme and **PLAY AGAIN** or go **HOME**
-
-## 📦 Tech Stack
-
-- Next.js 13+ with TypeScript
-- Tailwind CSS
-- React Hooks (useState, useEffect, useCallback)
-- Web Audio API (procedural sound effects)
-
-## 🔧 Adding New Themes
-
-1. Create new folder in `public/icons/{theme-name}/`
-2. Add SVG icons to the folder
-3. Add theme config to `THEMES` object in `EmojiMatch.tsx`:
-
-```tsx
-themeName: {
-    id: 'themeName',
-    name: 'Theme Name',
-    bg: '/images/your_bg.png',
-    icon: 'themeName/icon-name',
-    color: 'tailwind-color',
-    questions: [
-        { word: "Word", correct: "themeName/icon", options: ["themeName/icon1", "themeName/icon2", "themeName/icon3"] },
-        // ... more questions
-    ]
-}
+README.md                              ← You are here
+src/views/home/index.tsx               ← Entry point
+src/components/game/
+├── EmojiMatch.tsx                     ← Main game component
+├── GameUI.tsx                         ← Playing screen UI
+├── VisualComponents.tsx               ← Icons, transitions, theme selector
+├── SharedComponents.tsx               ← Button components
+└── config/themes.ts                   ← Theme definitions & settings
+public/icons/                          ← Game icons (by theme folder)
+public/images/                         ← Background images
 ```
 
 ---
 
-Made for the Scrolly No-Code Game Jam 🎮
+## Quick Setup
+
+### 1. Copy these folders into your scaffold:
+```
+public/icons/         → your-project/public/icons/
+public/images/        → your-project/public/images/
+src/components/game/  → your-project/src/components/game/
+```
+
+### 2. Update your `src/views/home/index.tsx`:
+```tsx
+import { EmojiMatch } from 'components/game/EmojiMatch';
+
+const GameSandbox: FC = () => {
+    return <EmojiMatch />;
+};
+```
+
+### 3. Run:
+```bash
+pnpm install
+pnpm dev
+```
+
+---
+
+## Game Overview
+
+| Feature | Description |
+|---------|-------------|
+| **Themes** | Animals, Food, Space, Tech, Sports, Emotions, Nature |
+| **Difficulty** | Timer: 5s → 5s → 4s → 3s → 2s per round |
+| **Sound** | Web Audio API (toggle in-game) |
+| **Rounds** | 5 questions per game, 3+ correct = win |
+
+---
+
+## Progressive Difficulty (Learning-First Design)
+
+Emoji Match is designed as a **learning-first kids game (ages ~4–10)**.  
+Each theme follows a clear cognitive progression, where difficulty increases by *thinking*, not trickery.
+
+### Difficulty Framework
+
+| Level | Cognitive Skill | Timer | Design Principle |
+|-------|-----------------|-------|------------------|
+| L1 | Obvious recognition | 5s | Completely distinct objects |
+| L2 | Same-category choices | 5s | Same category, different subtypes |
+| L3 | Visual similarity | 4s | Similar appearance, careful observation |
+| L4 | Functional distinction | 3s | Similar look, different purpose |
+| L5 | Abstract / symbolic | 2s | Conceptual understanding required |
+
+This progression is inspired by established child-learning research:
+- Recognition → categorization → perceptual discrimination
+- Functional reasoning → abstract / symbolic understanding
+- Gradual time pressure aligned with cognitive load principles
+
+---
+
+## How to Play
+
+1. Select theme → Click **PLAY**
+2. Tap the icon matching the word
+3. Get 3+ correct to win
+4. Choose next theme or go home
+
+---
+
+Made for the Scrolly Game Jam by Aman Satyawani
